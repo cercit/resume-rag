@@ -1,6 +1,6 @@
 # Resume Tailor
 
-A new website and interactive waiting experience for the Resume Tailor PRD. Everything is contained in this folder. Since 29 Oct 2026 this folder is the live site: `.github/workflows/pages.yml` publishes it to https://cercit.github.io/resume-rag/ on every push to `main` (the `work/` folder and `START_SITE.cmd` are left out). The older `../web/` page is kept for reference and its tests.
+A new website and interactive waiting experience for the Resume Tailor PRD. Everything is contained in this folder. Since 29 Oct 2026 this folder is the live site: `.github/workflows/pages.yml` publishes it to https://samsm.vercel.app/resume-rag/ on every push to `main` (the `work/` folder and `START_SITE.cmd` are left out). The older `../web/` page is kept for reference and its tests.
 
 The design follows [Sameer's portfolio](https://samsm.vercel.app/): DM Sans, charcoal `#0a0a0f`, amber `#f5a623`, white `#f1f2f5`, thin borders, restrained corners, and bold type. A light theme is also included. The font is served locally, copied from the portfolio's public font asset.
 

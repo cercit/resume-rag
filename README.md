@@ -47,7 +47,7 @@ The repo is private. GitHub Pages on a free account only publishes public repos,
 
 1. Settings > Pages > Source: GitHub Actions.
 2. Merge the work into `main`. `.github/workflows/pages.yml` publishes `web/` on every push to `main`.
-3. The site is at `https://cercit.github.io/resume-rag/`. That address is already the Site URL in `supabase/config.toml` and `ALLOWED_ORIGIN` in `.env`.
+3. The site is at `https://samsm.vercel.app/resume-rag/`. That address is already the Site URL in `supabase/config.toml` and `ALLOWED_ORIGIN` in `.env`.
 
 ## Adding or changing knowledge documents
 
