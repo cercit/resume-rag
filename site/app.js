@@ -607,6 +607,12 @@
   setTheme(pref('resume-tailor-theme') === 'light' ? 'light' : 'dark');
   setMotion(reducedMotion.matches || pref('resume-tailor-motion') === 'off');
   $('theme-toggle').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+  const siteHeader = document.querySelector('.site-header');
+  const setMenu = open => { siteHeader.classList.toggle('menu-open', open); $('menu-toggle').setAttribute('aria-expanded', String(open)); $('menu-toggle').setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  $('menu-toggle').addEventListener('click', () => setMenu(!siteHeader.classList.contains('menu-open')));
+  $('nav-theme').addEventListener('click', () => $('theme-toggle').click());
+  $$('#main-nav a, #main-nav button').forEach(item => item.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
   $('motion-toggle').addEventListener('click', () => { setMotion(!state.motionOff); pref('resume-tailor-motion', state.motionOff ? 'off' : 'on'); });
   reducedMotion.addEventListener('change', event => setMotion(event.matches || pref('resume-tailor-motion') === 'off'));
   $$('[data-home-anchor]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); goHome(link.dataset.homeAnchor); }));

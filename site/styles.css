@@ -77,3 +77,31 @@ body{font-size:16px}.eyebrow{font-size:13px}.site-header nav{font-size:14px}.fre
 .spam-hint{font-size:18px;font-weight:700;line-height:1.45;color:var(--ink);background:rgba(var(--accent-rgb),.12);border:1px solid var(--accent);border-left-width:4px;border-radius:6px;padding:14px 16px;margin:0 0 16px}
 .spam-hint b{color:var(--accent);font-weight:800}
 .spam-hint span{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:6px}
+
+/* Mobile fixes (SEO pack C item 18): menu, 44px tap targets, hero card placement */
+.site-header{position:relative}
+.site-header nav a,.site-header nav .nav-link{display:inline-flex;align-items:center;min-height:44px}
+.site-header .brand{min-height:44px}
+.site-header nav .nav-theme,.menu-toggle{display:none}
+.site-footer{padding-block:15px}
+.site-footer a,.site-footer .nav-link{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:800px){
+  .header-actions .menu-toggle{display:inline-flex;height:44px;width:44px}
+  .header-actions .icon-button,.header-actions .small{min-height:44px;height:44px}
+  .header-actions #theme-toggle{width:44px}
+  .site-header nav{display:none;position:absolute;top:100%;left:-20px;right:-20px;z-index:40;flex-direction:column;gap:0;margin:0;padding:6px 20px 12px;background:var(--canvas);border-bottom:1px solid var(--line);box-shadow:var(--shadow);font-size:16px}
+  .site-header.menu-open nav{display:flex}
+  .site-header nav a,.site-header nav .nav-link,.site-header nav a:first-child{display:flex;min-height:48px;color:var(--ink);text-align:left;width:100%}
+  .site-header nav > * + *{border-top:1px solid var(--line)}
+  .site-header nav .nav-theme{display:none}
+  .fit-label{top:133px;right:0}
+}
+@media(max-width:620px){
+  .site-header nav{left:-18px;right:-18px;padding-inline:18px}
+  .header-actions #theme-toggle{display:none}
+  .site-header nav .nav-theme{display:flex}
+  .fit-label{top:150px;right:0}
+  .usage-stats{font-size:14px;padding:8px 14px;gap:8px}
+  .usage-stats b{font-size:15px}
+  .site-footer>div{flex-wrap:wrap;row-gap:0}
+}

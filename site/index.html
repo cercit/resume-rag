@@ -37,18 +37,20 @@
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 4 9l5 5M4 9h10a6 6 0 0 1 0 12h-2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
   </svg>
 
   <header class="site-header shell">
     <a class="brand" href="#" aria-label="Resume Tailor home"><span class="brand-mark" aria-hidden="true">r<span>t</span><i></i></span><span>resume<span class="brand-light">tailor</span><span class="brand-dot">.</span></span></a>
-    <nav aria-label="Main navigation">
+    <nav aria-label="Main navigation" id="main-nav">
       <a href="#workspace" data-home-anchor="workspace">Workspace</a>
       <a href="#how-it-works" data-home-anchor="how-it-works">How it works</a>
       <button class="nav-link" data-action="privacy">Your privacy</button>
       <button class="nav-link" data-action="feedback">Feedback</button>
+      <button class="nav-link nav-theme" type="button" id="nav-theme">Switch theme</button>
     </nav>
-    <div class="header-actions"><span class="free-tag"><i></i> Free to use</span><button class="icon-button" id="theme-toggle" aria-label="Switch to light theme"><svg><use href="#i-sun"/></svg></button><button class="button small outline" id="account-button"><svg><use href="#i-user"/></svg> Sign in</button><button class="button small outline" id="header-sign-out" hidden>Sign out</button></div>
+    <div class="header-actions"><span class="free-tag"><i></i> Free to use</span><button class="icon-button" id="theme-toggle" aria-label="Switch to light theme"><svg><use href="#i-sun"/></svg></button><button class="button small outline" id="account-button"><svg><use href="#i-user"/></svg> Sign in</button><button class="button small outline" id="header-sign-out" hidden>Sign out</button><button class="icon-button menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button></div>
   </header>
 
   <main id="main">
