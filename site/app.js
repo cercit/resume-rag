@@ -35,7 +35,7 @@
     document.documentElement.dataset.theme = theme;
     $('theme-toggle').setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
     $('theme-toggle').innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
-    pref('resume-tailor-theme', theme);
+    pref('sameer-portfolio-theme', theme);
   }
   function setMotion(off) {
     state.motionOff = off;
@@ -604,7 +604,7 @@
   }
 
   // Navigation and input interactions.
-  setTheme(pref('resume-tailor-theme') === 'light' ? 'light' : 'dark');
+  setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
   setMotion(reducedMotion.matches || pref('resume-tailor-motion') === 'off');
   $('theme-toggle').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
   const siteHeader = document.querySelector('.site-header');
