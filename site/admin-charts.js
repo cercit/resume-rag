@@ -1,10 +1,11 @@
 // Small SVG charts for the Admin Console: vertical bars over days, horizontal bars for breakdowns.
 // One series per chart, so no legend: the card title names it. Every chart has a hover tooltip
-// and a table view under it. Colors are the dataviz reference palette, dark steps, validated on #13141c.
+// and a table view under it. Colors come from the soft UI kit, so they follow light and dark by themselves:
+// orange for the day charts, a calm grey for sign-ups and for every breakdown.
 (function (global) {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const COLORS = { blue: '#3987e5', orange: '#d95926' };
+  const COLORS = { blue: 'var(--s-accent)', orange: 'var(--s-label)' }, CALM = 'var(--s-label)';
   const fmt = n => Number(n).toLocaleString('en-IN');
 
   let tip;
@@ -28,19 +29,28 @@
     Object.entries(attrs || {}).forEach(([k, v]) => node.setAttribute(k, v));
     return node;
   }
-  // bar with 4px rounded data end, square at the baseline
+  // day bars: rounded top, square at the baseline. Breakdown bars: rounded at both ends, like their track
   function vbarPath(x, y, w, h) {
     const r = Math.min(4, w / 2, h);
     return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
   }
   function hbarPath(x, y, w, h) {
-    const r = Math.min(4, h / 2, w);
-    return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
+    const r = h / 2, end = Math.max(w, h) - r;
+    return `M${x + r},${y}H${x + end}A${r},${r} 0 0 1 ${x + end},${y + h}H${x + r}A${r},${r} 0 0 1 ${x + r},${y}Z`;
   }
   function niceMax(v) {
     if (v <= 4) return 4;
     const p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p;
     return (n <= 2 ? 2 : n <= 5 ? 5 : 10) * p;
+  }
+
+  // a long label is cut to the room it has; the tooltip and the table keep the full words
+  const pen = document.createElement('canvas').getContext('2d');
+  function cut(text, room) {
+    pen.font = "14px 'DM Sans', Arial, sans-serif";
+    if (pen.measureText(text).width <= room) return text;
+    while (text && pen.measureText(text + '…').width > room) text = text.slice(0, -1);
+    return text.trimEnd() + '…';
   }
 
   function table(rows, head) {
@@ -91,18 +101,18 @@
   // rows: [{ label, value, note? }]; values printed at the bar end in text color
   function bars(host, rows, options) {
     if (!rows.length) { host.replaceChildren(Object.assign(document.createElement('p'), { className: 'chart-empty', textContent: options.empty || 'No data yet.' })); return; }
-    const color = COLORS[options.color] || COLORS.blue;
-    const width = Math.max(260, host.clientWidth || 400), rowH = 30, barH = 16, labelW = Math.min(150, width * 0.38), valueW = 64;
+    const color = COLORS[options.color] || CALM;
+    const width = Math.max(260, host.clientWidth || 400), rowH = 34, barH = 14, labelW = Math.min(180, width * 0.44), valueW = rows.some(r => r.note) ? 92 : 48;
     const height = rows.length * rowH + 4, plotW = width - labelW - valueW;
     const max = Math.max(1, ...rows.map(r => r.value));
     const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, width, height, role: 'img', 'aria-label': options.label });
     rows.forEach((r, i) => {
       const y = i * rowH + (rowH - barH) / 2, w = (r.value / max) * plotW;
-      const name = el('text', { x: labelW - 10, y: y + barH - 3, 'text-anchor': 'end', class: 'label' });
-      name.textContent = r.label.length > 22 ? r.label.slice(0, 21) + '…' : r.label; svg.append(name);
-      svg.append(el('rect', { x: labelW, y, width: plotW, height: barH, rx: 4, class: 'track' }));
-      if (w > 0) svg.append(el('path', { d: hbarPath(labelW, y, Math.max(w, 3), barH), fill: color }));
-      const v = el('text', { x: labelW + Math.max(w, 3) + 8, y: y + barH - 3, class: 'value' });
+      const name = el('text', { x: labelW - 12, y: y + barH - 2, 'text-anchor': 'end', class: 'label' });
+      name.textContent = cut(r.label, labelW - 12); svg.append(name);
+      svg.append(el('rect', { x: labelW, y, width: plotW, height: barH, rx: barH / 2, class: 'track' }));
+      if (w > 0) svg.append(el('path', { d: hbarPath(labelW, y, w, barH), fill: color }));
+      const v = el('text', { x: labelW + (w > 0 ? Math.max(w, barH) : 3) + 10, y: y + barH - 2, class: 'value' });
       v.textContent = fmt(r.value) + (r.note ? '  ' + r.note : ''); svg.append(v);
       const hit = el('rect', { x: 0, y: i * rowH, width, height: rowH, fill: 'transparent', class: 'hit' });
       hit.addEventListener('mousemove', e => showTip(e, r.label, fmt(r.value) + (r.note ? ' (' + r.note + ')' : '')));

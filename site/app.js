@@ -207,11 +207,11 @@
     state.controller = new AbortController();
     $('waiting-title').innerHTML = 'Good things take<br>a little <span class="accent">tailoring.</span>';
     $('waiting-description').textContent = 'Your next chapter is taking shape. Here\'s what goes into it.';
-    $('waiting-mode').textContent = demo ? 'SAMPLE DEMO · SIMULATED STAGES' : 'YOUR RESUME · LIVE REQUEST';
-    $('progress-eyebrow').textContent = demo ? 'YOUR RESUME, IN THE MAKING' : 'WHAT GOES INTO YOUR RESUME';
+    $('waiting-mode').textContent = demo ? 'Sample demo · Simulated stages' : 'Your resume · Live request';
+    $('progress-eyebrow').textContent = demo ? 'Your resume, in the making' : 'What goes into your resume';
     $('time-estimate').textContent = demo ? '30-second sample demo' : 'Usually about a minute';
     $('time-detail').textContent = demo ? 'Real generation is usually 54–90 seconds' : 'Timing varies with the AI service';
-    $('progress-badge').innerHTML = '<i></i> Working';
+    badge('Working', 'working');
     $('progress-track').classList.toggle('indeterminate', !demo);
     $('progress-track').setAttribute('aria-label', demo ? 'Sample demo progress' : 'Waiting for the resume service');
     if (demo) $('progress-track').setAttribute('aria-valuenow', '0'); else $('progress-track').removeAttribute('aria-valuenow');
@@ -233,6 +233,7 @@
         .catch(error => { if (run === state.run && !state.failed && error.name !== 'AbortError') failWaiting(error); });
     }
   }
+  function badge(text, state) { $('progress-badge').textContent = text; $('progress-badge').className = 'status-pill ' + state; }
   function finishWaiting(response) {
     if (!response?.resume?.contact) { failWaiting(new Error('The service returned an incomplete resume. Your original inputs are still here.')); return; }
     clearInterval(state.waitTimer);
@@ -240,7 +241,7 @@
       tweaksLeft: response.tweaks_left ?? 10, history: [], versions: 1 });
     $('progress-track').classList.remove('indeterminate');
     $('progress-track').setAttribute('aria-valuenow', '100'); $('progress-fill').style.width = '100%';
-    $('progress-badge').innerHTML = icon('check') + ' Ready';
+    badge('Ready', 'ready');
     $('progress-caption').textContent = state.demo ? 'Sample complete · Ready for your review' : 'Resume received · Ready for your review';
     $('waiting-title').innerHTML = 'A little more clarity.<br>A <span class="accent">better fit.</span>';
     $('waiting-description').textContent = 'Your resume is ready. Take a look whenever you\'re ready.';
@@ -264,7 +265,7 @@
     $('progress-track').classList.remove('indeterminate');
     $('progress-fill').style.width = '0%';
     $('progress-track').removeAttribute('aria-valuenow');
-    $('progress-badge').textContent = 'Not completed';
+    badge('Not completed', 'stopped');
     $('progress-caption').textContent = 'No result received';
     $('waiting-title').innerHTML = 'A small <span class="accent">pause.</span>';
     $('waiting-description').textContent = 'We couldn\'t finish this time. Your inputs are still here.';
