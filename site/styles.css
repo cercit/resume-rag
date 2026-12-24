@@ -45,7 +45,7 @@ svg use { pointer-events: none; }
 .button svg { width: 18px; height: 18px; }
 .button:hover { color: var(--s-accent-ink); }
 .button:active { box-shadow: var(--s-in-2); }
-.primary, .primary:hover { background: var(--s-act); color: var(--s-act-ink); font-weight: 700; box-shadow: var(--s-up-2), inset 1.5px 1.5px 2px rgb(255 255 255 / .38), inset -2px -2px 5px rgb(0 0 0 / .16); }
+.primary, .primary:hover { background: var(--s-act); color: var(--s-act-ink); font-weight: 700; box-shadow: var(--s-cast-2, var(--s-up-2)), inset 1.5px 1.5px 2px rgb(255 255 255 / .38), inset -2px -2px 5px rgb(0 0 0 / .16); }
 .primary:hover { filter: brightness(1.05); }
 .primary:active { box-shadow: inset 4px 4px 9px rgb(0 0 0 / .32), inset -3px -3px 7px rgb(255 255 255 / .25); }
 /* One orange button in sight: beside Download and Review, these two are plain raised capsules */
@@ -161,7 +161,7 @@ input:checked::before { scale: 1; }
 .input-card { display: flex; flex-direction: column; min-width: 0; padding: 32px 32px 26px; border-radius: var(--s-r-xl); background: var(--s-bg); box-shadow: var(--s-up-3); }
 .card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
 .step-label { display: flex; align-items: center; gap: 14px; }
-.step-label > span, .how-number { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; box-shadow: var(--s-up-1); font-size: 15px; font-weight: 700; color: var(--s-accent-ink); font-variant-numeric: tabular-nums; }
+.step-label > span, .how-number { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--s-bg); box-shadow: var(--s-up-1); font-size: 15px; font-weight: 700; color: var(--s-accent-ink); font-variant-numeric: tabular-nums; }
 .step-label h3 { margin: 0; font-size: 23px; }
 .input-tabs { display: flex; margin-bottom: 20px; }
 .input-tabs > .input-tab { flex: 1; }
@@ -357,7 +357,7 @@ input:checked::before { scale: 1; }
 .result-bottom-actions .text-button:hover { color: var(--s-accent-ink); }
 
 /* ---------- Dialogs and the short message ---------- */
-.modal { width: min(480px, calc(100% - 36px)); max-height: calc(100dvh - 40px); padding: 40px; border: 0; border-radius: var(--s-r-xl); background: var(--s-bg); color: var(--s-ink); box-shadow: 0 24px 60px rgb(0 0 0 / .28), inset 1px 1px 1px var(--s-hi); overscroll-behavior: contain; scrollbar-width: thin; }
+.modal { width: min(480px, calc(100% - 36px)); max-height: calc(100dvh - 40px); padding: 40px; border: 0; border-radius: var(--s-r-xl); background: var(--s-tile, var(--s-bg)); color: var(--s-ink); box-shadow: 0 24px 60px rgb(0 0 0 / .28), inset 1px 1px 1px var(--s-hi); overscroll-behavior: contain; scrollbar-width: thin; }
 .modal::backdrop { background: color-mix(in srgb, var(--s-bg), transparent 28%); backdrop-filter: blur(9px); }
 .modal[open] { animation: page-in .3s var(--s-ease); }
 .modal-close { position: absolute; top: 24px; right: 24px; width: 46px; height: 46px; box-shadow: var(--s-up-1), var(--s-edge); }
