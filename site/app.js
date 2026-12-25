@@ -35,7 +35,7 @@
     document.documentElement.dataset.theme = theme;
     $('theme-toggle').setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
     $('theme-toggle').innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
-    pref('sameer-portfolio-theme', theme);
+    if (document.documentElement.dataset.look !== 'neon') pref('sameer-portfolio-theme', theme);
   }
   function setMotion(off) {
     state.motionOff = off;
